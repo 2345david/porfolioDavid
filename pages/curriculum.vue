@@ -83,7 +83,13 @@
                 <h3>{{ t(c.nombre) }}</h3>
                 <p class="entry__when">{{ c.estado === 'en-curso' ? ui('enCurso') : fecha(c.fecha) }}</p>
               </div>
-              <p class="entry__where">{{ c.emisor }}</p>
+              <p class="entry__where">
+                {{ c.emisor }}
+                <template v-if="c.pdf">
+                  ·
+                  <a :href="c.pdf" target="_blank" rel="noopener noreferrer">{{ ui('verCertificado') }}</a>
+                </template>
+              </p>
             </div>
           </section>
         </div>
@@ -112,7 +118,8 @@ export default {
     perfil,
     enlaces,
     stack: stack.filter((g) => !g.blandas),
-    certs: certificaciones,
+    // Certificaciones de la más reciente a la más antigua.
+    certs: [...certificaciones].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))),
     experiencia: experienciaCV,
     formacion: formacionCV,
   }),

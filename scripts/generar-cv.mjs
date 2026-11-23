@@ -25,7 +25,7 @@ for (const lang of ['es', 'en']) {
   * { box-sizing: border-box; margin: 0; padding: 0 }
   body { font-family: 'Inter', sans-serif; color: #14171f; font-size: 9.4pt; line-height: 1.42; width: 210mm; height: 297mm; display: grid; grid-template-columns: 64mm 1fr; }
   aside { background: #f1f2f4; padding: 14mm 8mm 12mm 11mm; display: flex; flex-direction: column; gap: 6.5mm }
-  main { padding: 13mm 13mm 10mm 11mm; display: flex; flex-direction: column; gap: 5.2mm }
+  main { padding: 12mm 13mm 9mm 11mm; display: flex; flex-direction: column; gap: 4.6mm }
   .foto { width: 34mm; height: 34mm; object-fit: cover; object-position: center 20%; border-radius: 4mm }
   h1 { font-family: 'Inter Display', 'Inter'; font-size: 25pt; font-weight: 800; letter-spacing: -0.03em; line-height: 1 }
   .rol { color: #2445e0; font-weight: 600; font-size: 12pt; margin-top: 2mm }
@@ -36,12 +36,13 @@ for (const lang of ['es', 'en']) {
   a { color: inherit; text-decoration: none }
   .g + .g { margin-top: 2.5mm }
   .g b { display: block; font-size: 8.3pt; color: #586070; font-weight: 600; margin-bottom: .6mm }
-  .entry + .entry { margin-top: 2.8mm }
+  .entry + .entry { margin-top: 2.4mm }
   .head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline }
   h3 { font-size: 10.4pt; font-weight: 650; line-height: 1.3 }
   .when { color: #586070; font-size: 8.6pt; white-space: nowrap }
   .where { color: #586070; font-size: 8.8pt }
   .txt { margin-top: .5mm }
+  .id { font-size: 7.6pt; letter-spacing: -0.01em }
   </style></head><body>
   <aside>
     <img class="foto" src="${foto}">
@@ -49,6 +50,7 @@ for (const lang of ['es', 'en']) {
       <li>${esc(perfil.ubicacion)}</li>
       <li><a href="mailto:${perfil.email}">${perfil.email}</a></li>
       <li><a href="${enlaces.linkedin}">linkedin.com/in/david-ramos-garcia</a></li>
+      <li><a href="https://davurg.dev">davurg.dev</a></li>
       <li><a href="${enlaces.github}">github.com/2345david</a></li>
       <li>${esc(t(perfil.carne))}</li>
     </ul></section>
@@ -61,7 +63,7 @@ for (const lang of ['es', 'en']) {
     <section><h2>${l.perfil}</h2><p>${esc(t(perfil.resumenCV))}</p></section>
     <section><h2>${l.exp}</h2>${experienciaCV.map((e) => `<div class="entry"><div class="head"><h3>${esc(t(e.puesto))} · ${esc(t(e.empresa))}</h3><span class="when">${esc(t(e.fechas))}</span></div><p class="where">${esc(t(e.lugar))}</p>${e.texto ? `<p class="txt">${esc(t(e.texto))}</p>` : ''}</div>`).join('')}</section>
     <section><h2>${l.form}</h2>${formacionCV.map((f) => `<div class="entry"><div class="head"><h3>${esc(t(f.titulo))}</h3><span class="when">${esc(f.fechas)}</span></div><p class="where">${esc(f.centro)}</p></div>`).join('')}</section>
-    ${certificaciones.length ? `<section><h2>${l.cert}</h2>${certificaciones.map((c) => `<div class="entry"><div class="head"><h3>${esc(t(c.nombre))}</h3><span class="when">${c.estado === 'en-curso' ? (lang === 'es' ? 'En curso' : 'In progress') : fecha(c.fecha)}</span></div><p class="where">${esc(c.emisor)}</p></div>`).join('')}</section>` : ''}
+    ${certificaciones.length ? `<section><h2>${l.cert}</h2>${[...certificaciones].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).map((c) => `<div class="entry"><div class="head"><h3>${esc(t(c.nombre))}</h3><span class="when">${c.estado === 'en-curso' ? (lang === 'es' ? 'En curso' : 'In progress') : fecha(c.fecha)}</span></div><p class="where">${esc(c.emisor)}${c.credencial ? ` · <span class="id">ID ${esc(c.credencial)}</span>` : ''}</p></div>`).join('')}</section>` : ''}
   </main></body></html>`
   fs.writeFileSync(new URL(`./cv_${lang}.html`, import.meta.url), html)
 }

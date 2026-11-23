@@ -11,10 +11,21 @@
 
       <ul v-if="lista.length" class="cert__grid" role="list">
         <li v-for="(c, ci) in lista" :key="ci" v-reveal="ci * 80" class="cert">
-          <div class="cert__top">
-            <p class="cert__issuer">{{ c.emisor }}</p>
-            <p v-if="c.estado === 'en-curso'" class="cert__state">{{ ui('enCurso') }}</p>
-            <p v-else class="cert__date">{{ fecha(c.fecha) }}</p>
+          <div class="cert__head">
+            <img
+              v-if="c.insignia"
+              :src="c.insignia"
+              alt=""
+              class="cert__badge"
+              width="168"
+              height="168"
+              loading="lazy"
+            />
+            <div class="cert__top">
+              <p class="cert__issuer">{{ c.emisor }}</p>
+              <p v-if="c.estado === 'en-curso'" class="cert__state">{{ ui('enCurso') }}</p>
+              <p v-else class="cert__date">{{ fecha(c.fecha) }}</p>
+            </div>
           </div>
           <h3 class="cert__name">{{ t(c.nombre) }}</h3>
           <ul v-if="c.habilidades && c.habilidades.length" class="tags" role="list">
@@ -97,6 +108,14 @@ export default {
   border-radius: var(--radius);
 }
 
+.cert__head { display: flex; align-items: center; gap: 1rem; }
+.cert__badge {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+}
+.cert__head .cert__top { flex: 1; min-width: 0; }
 .cert__top {
   display: flex;
   justify-content: space-between;
@@ -132,7 +151,7 @@ export default {
   padding-top: 0.25rem;
 }
 .cert__links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-left: auto; }
-.cert__id { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
+.cert__id { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
 
 .cert__empty {
   display: grid;
