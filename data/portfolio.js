@@ -13,7 +13,7 @@ export const perfil = {
   alias: 'Davurg',
   rol: { es: 'Desarrollador de software', en: 'Software developer' },
   ubicacion: 'Coín, Málaga',
-  email: 'ramosdavu2006@gmail.com',
+  email: 'david@davurg.dev',
   // CV que se descarga según el idioma de la web (se regenera con scripts/generar-cv.mjs).
   cv: { es: '/CV_david.pdf', en: '/CV_david_en.pdf' },
   // Lo que ve primero una empresa. Corto y concreto.

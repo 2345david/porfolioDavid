@@ -48,4 +48,4 @@ Después se abren `scripts/cv_es.html` y `scripts/cv_en.html` en Chrome y se imp
 ## Contacto
 
 - LinkedIn: [David Ramos García](https://www.linkedin.com/in/david-ramos-garcia-a76686308/)
-- Email: ramosdavu2006@gmail.com
+- Email: david@davurg.dev
