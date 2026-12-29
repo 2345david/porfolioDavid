@@ -375,6 +375,22 @@ export const proyectos = [
     destacado: true,
   },
   {
+    titulo: { es: 'Web para un mago', en: 'Website for a magician' },
+    resumen: {
+      es: 'Web de presentación y contratación para un mago de cerca en Alicante: espectáculos, galería, opiniones, preguntas frecuentes, reservas por WhatsApp y un truco de magia interactivo en la propia web. En español e inglés.',
+      en: 'Showcase and booking website for a close-up magician in Alicante: shows, gallery, reviews, FAQ, WhatsApp bookings and an interactive magic trick on the site itself. In Spanish and English.',
+    },
+    contexto: { es: 'Cliente real, publicada', en: 'Real client, live' },
+    img: '/medinamago.webp',
+    alt: {
+      es: 'Portada de la web del mago Medina, con su foto entre cartas de póker',
+      en: 'Home page of magician Medina’s website, with his photo among playing cards',
+    },
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://medinamago.com/',
+    destacado: true,
+  },
+  {
     titulo: { es: 'Videojuego 2D de acción', en: '2D action video game' },
     resumen: {
       es: 'Proyecto final del ciclo DAM: un juego de acción en pixel art con combates contra jefes, barras de vida y energía, y sistema de monedas.',

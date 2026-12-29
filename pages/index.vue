@@ -244,6 +244,7 @@ import { datosEstructurados } from '~/data/datosEstructurados.js'
 // Ancho original de cada captura y ancho de su versión reducida.
 const ANCHOS = {
   '/malagatransfer.webp': 1600,
+  '/medinamago.webp': 1600,
   '/DocuchatAI.webp': 1199,
   '/Misfinanzas.webp': 1600,
   '/tasklist.webp': 1366,
@@ -251,6 +252,7 @@ const ANCHOS = {
 }
 const VARIANTES = {
   '/malagatransfer.webp': 800,
+  '/medinamago.webp': 800,
   '/DocuchatAI.webp': 800,
   '/Misfinanzas.webp': 800,
   '/tasklist.webp': 640,
