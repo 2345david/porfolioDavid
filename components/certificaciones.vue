@@ -4,13 +4,16 @@
       <div v-reveal class="section-head">
         <p class="section-eyebrow">04</p>
         <h2 id="cert-title" class="section-title">
-          {{ ui('navCertificaciones') }}<span v-if="lista.length" class="cert__count">{{ lista.length }}</span>
+          {{ ui('navCertificaciones') }}<span v-if="total" class="cert__count">{{ total }}</span>
         </h2>
         <p class="section-lead">{{ ui('certLead') }}</p>
       </div>
 
-      <ul v-if="lista.length" class="cert__grid" role="list">
-        <li v-for="(c, ci) in lista" :key="ci" v-reveal="ci * 80" class="cert">
+      <ul v-if="total" class="cert__grid" role="list">
+        <li v-if="insignias.length" v-reveal class="cert cert--claude">
+          <insignias-claude />
+        </li>
+        <li v-for="(c, ci) in lista" :key="ci" v-reveal="(ci + 1) * 80" class="cert">
           <div class="cert__head">
             <img
               v-if="c.insignia"
@@ -54,7 +57,7 @@
 </template>
 
 <script>
-import { certificaciones } from '~/data/certificaciones.js'
+import { certificaciones, insigniasClaude } from '~/data/certificaciones.js'
 
 export default {
   name: 'Certificaciones',
@@ -62,7 +65,12 @@ export default {
     const { t, ui, fecha } = useIdioma()
     return { t, ui, fecha }
   },
+  data: () => ({ insignias: insigniasClaude }),
   computed: {
+    // Certificaciones + insignias de Claude.
+    total() {
+      return this.lista.length + this.insignias.length
+    },
     lista() {
       // En curso primero, luego las obtenidas de más reciente a más antigua.
       return [...certificaciones].sort((a, b) => {
@@ -108,6 +116,12 @@ export default {
   border-radius: var(--radius);
 }
 
+.cert--claude {
+  background:
+    radial-gradient(22rem 10rem at 100% 0%, color-mix(in srgb, #d97757 10%, transparent), transparent 70%),
+    var(--surface);
+  border-top: 3px solid #d97757;
+}
 .cert__head { display: flex; align-items: center; gap: 1rem; }
 .cert__badge {
   flex: none;

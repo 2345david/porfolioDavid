@@ -60,8 +60,14 @@
                 <h3>{{ t(e.puesto) }}, {{ t(e.empresa) }}</h3>
                 <p v-if="e.fechas" class="entry__when">{{ t(e.fechas) }}</p>
               </div>
-              <p class="entry__where">{{ t(e.lugar) }}</p>
+              <p v-if="e.lugar" class="entry__where">{{ t(e.lugar) }}</p>
               <p v-if="e.texto">{{ t(e.texto) }}</p>
+              <ul v-if="e.funciones" class="entry__list" role="list">
+                <li v-for="(f, fi) in t(e.funciones)" :key="fi">{{ f }}</li>
+              </ul>
+              <p v-if="e.tecnologias" class="entry__tech">
+                <strong>{{ ui('cvTecnologias') }}</strong> {{ t(e.tecnologias) }}
+              </p>
             </div>
           </section>
 
@@ -91,6 +97,17 @@
                 </template>
               </p>
             </div>
+            <div v-if="insignias.length" class="entry">
+              <div class="entry__head">
+                <h3>{{ ui('claudeCV', { n: insignias.length }) }}</h3>
+                <p class="entry__when">{{ fecha(insignias[0].fecha.slice(0, 7)) }}</p>
+              </div>
+              <ul class="entry__list entry__list--badges" role="list">
+                <li v-for="b in insignias" :key="b.pdf">
+                  <a :href="b.pdf" target="_blank" rel="noopener noreferrer">{{ b.nombre }}</a>
+                </li>
+              </ul>
+            </div>
           </section>
         </div>
       </div>
@@ -110,7 +127,7 @@ useHead(() => ({ title: ui('metaTituloCV') }))
 
 <script>
 import { perfil, enlaces, stack, experienciaCV, formacionCV } from '~/data/portfolio.js'
-import { certificaciones } from '~/data/certificaciones.js'
+import { certificaciones, insigniasClaude } from '~/data/certificaciones.js'
 
 export default {
   name: 'Curriculum',
@@ -121,6 +138,7 @@ export default {
     // Certificaciones de la más reciente a la más antigua.
     certs: [...certificaciones].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))),
     experiencia: experienciaCV,
+    insignias: insigniasClaude,
     formacion: formacionCV,
   }),
 }
@@ -194,7 +212,6 @@ section + section { margin-top: 2rem; }
 
 .sheet__main p { max-width: 38rem; }
 
-.entry + .entry { margin-top: 1.25rem; }
 .entry__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 .entry h3 {
   font-family: var(--font-display);
@@ -205,6 +222,31 @@ section + section { margin-top: 2rem; }
 }
 .entry__when { font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
 .entry__where { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.25rem; }
+.entry__list {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  max-width: 38rem;
+  list-style: none;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+.entry__list li { position: relative; padding-left: 1rem; }
+.entry__list li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.entry__list--badges a { color: inherit; text-underline-offset: 0.15em; }
+.entry__list--badges a:hover { color: var(--accent); }
+.entry__tech { margin-top: 0.4rem; font-size: 0.875rem; color: var(--muted); max-width: 38rem; }
+.entry__tech strong { color: var(--ink); font-weight: 600; }
+.entry + .entry { margin-top: 1.5rem; }
 
 @media (max-width: 700px) {
   .sheet__grid { grid-template-columns: 1fr; }

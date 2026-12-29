@@ -58,3 +58,70 @@ export const certificaciones = [
     habilidades: [{ es: 'IA', en: 'AI' }, 'Python', 'Cursor'],
     pdf: '/certificaciones/certificacionSantander.pdf',
   },]
+
+// ─────────────────────────────────────────────────────────────
+//  INSIGNIAS DE CLAUDE ACADEMY
+//  Salen en una tarjeta propia en Certificaciones que abre una
+//  ventana con todas. Cada una lleva a su PDF.
+//
+//  Para añadir otra: guarda el PDF y una imagen en
+//  public/certificaciones/claude/ y copia un bloque { ... }.
+// ─────────────────────────────────────────────────────────────
+
+export const insigniasClaude = [
+  {
+    nombre: 'Introduction to Model Context Protocol',
+    fecha: '2026-12-28',
+    descripcion: {
+      es: 'Qué es MCP y cómo conectar modelos de IA con herramientas y fuentes de datos externas mediante servidores MCP.',
+      en: 'What MCP is and how to connect AI models to external tools and data sources through MCP servers.',
+    },
+    img: '/certificaciones/claude/introduction-to-model-context-protocol.webp',
+    pdf: '/certificaciones/claude/introduction-to-model-context-protocol.pdf',
+    url: 'https://academy.claude.com/verify/ff4bfca220d67220f90fccf5a352bb5e',
+  },
+  {
+    nombre: 'Claude Code in action',
+    fecha: '2026-12-20',
+    descripcion: {
+      es: 'Uso práctico de Claude Code en proyectos reales: flujos de trabajo, contexto del proyecto, revisión de código e integración con otras herramientas.',
+      en: 'Hands-on use of Claude Code in real projects: workflows, project context, code review and integration with other tools.',
+    },
+    img: '/certificaciones/claude/claude-code-in-action.webp',
+    pdf: '/certificaciones/claude/claude-code-in-action.pdf',
+    url: 'https://academy.claude.com/verify/c42136a29995d11a94fcb35e987bdec5',
+  },
+  {
+    nombre: 'Claude Code 101',
+    fecha: '2026-12-19',
+    descripcion: {
+      es: 'Primeros pasos con Claude Code, el asistente de programación: explorar un proyecto, editar código y automatizar tareas desde la terminal.',
+      en: 'Getting started with Claude Code, the coding assistant: exploring a project, editing code and automating tasks from the terminal.',
+    },
+    img: '/certificaciones/claude/claude-code-101.webp',
+    pdf: '/certificaciones/claude/claude-code-101.pdf',
+    url: 'https://academy.claude.com/verify/2d27a3f45cd43995967e3bf502203d54',
+  },
+  {
+    nombre: 'Claude 101',
+    fecha: '2026-12-19',
+    descripcion: {
+      es: 'Fundamentos para usar Claude en el día a día: cómo pedirle las cosas, trabajar con archivos y proyectos y sacar partido a sus funciones.',
+      en: 'The basics of using Claude day to day: how to prompt it, work with files and projects and get the most out of its features.',
+    },
+    img: '/certificaciones/claude/claude-101.webp',
+    pdf: '/certificaciones/claude/claude-101.pdf',
+    url: 'https://academy.claude.com/verify/96cde04f5f333d85c6b332215b8ae0c1',
+  },
+  {
+    nombre: 'AI capabilities and limitations',
+    fecha: '2026-12-19',
+    descripcion: {
+      es: 'Qué pueden y qué no pueden hacer los modelos de IA, cómo evaluar sus respuestas y cómo usarlos de forma responsable.',
+      en: 'What AI models can and cannot do, how to evaluate their answers and how to use them responsibly.',
+    },
+    img: '/certificaciones/claude/ai-capabilities-and-limitations.webp',
+    pdf: '/certificaciones/claude/ai-capabilities-and-limitations.pdf',
+    url: 'https://academy.claude.com/verify/f30d1902c69b89a319cd5da434ffcd5f',
+  },
+]

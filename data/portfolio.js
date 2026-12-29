@@ -58,6 +58,126 @@ export const enlaces = {
   infojobs: 'https://www.infojobs.net/candidate/cv/view/index.xhtml?dgv=3986392983853922276',
 }
 
+// ─────────────────────────────────────────────────────────────
+//  Funciones de cada trabajo (tal cual del CV en Word) y su
+//  traducción al inglés. Se usan en la trayectoria, en la página
+//  del currículum y en los CV en PDF.
+// ─────────────────────────────────────────────────────────────
+const FUNCIONES = {
+  babel: {
+    es: [
+      'Desarrollo y mantenimiento de soluciones software en proyectos del sector bancario.',
+      'Participación en la modernización de un sistema legacy de Unicaja mediante la migración de funcionalidades existentes a la tecnología Luna.',
+      'Desarrollo y adaptación de funcionalidades utilizando Luna, un framework basado en el ecosistema Eclipse.',
+      'Gestión del código fuente mediante Git, incluyendo gestión de ramas, commits, resolución de conflictos y revisión de código (Code Review).',
+      'Colaboración con equipos de desarrollo siguiendo metodologías ágiles.',
+      'Elaboración y mantenimiento de documentación técnica.',
+    ],
+    en: [
+      'Development and maintenance of software solutions in banking sector projects.',
+      'Contributing to the modernisation of a Unicaja legacy system by migrating existing functionality to Luna technology.',
+      'Developing and adapting functionality with Luna, a framework based on the Eclipse ecosystem.',
+      'Source code management with Git, including branching, commits, conflict resolution and code review.',
+      'Collaborating with development teams following agile methodologies.',
+      'Writing and maintaining technical documentation.',
+    ],
+  },
+  mondat: {
+    es: [
+      'Trabajo en línea de producción y envasado de productos de panadería.',
+      'Manipulación, preparación y envasado de productos alimentarios.',
+      'Supervisión del correcto funcionamiento del proceso de envasado.',
+      'Cumplimiento de los protocolos de higiene, seguridad y calidad alimentaria.',
+      'Trabajo en equipo para garantizar el ritmo y la eficiencia de la producción.',
+    ],
+    en: [
+      'Working on a production and packaging line for bakery products.',
+      'Handling, preparing and packaging food products.',
+      'Monitoring the packaging process to make sure it ran correctly.',
+      'Following food hygiene, safety and quality protocols.',
+      'Teamwork to keep production running at pace and efficiently.',
+    ],
+  },
+  joomara: {
+    es: [
+      'Atención al cliente y servicio en mesa.',
+      'Manejo de bandeja y servicio de bebidas.',
+      'Atención y gestión de pedidos en barra.',
+      'Preparación y organización del área de trabajo.',
+      'Trabajo en equipo y coordinación para garantizar un servicio ágil y de calidad.',
+      'Gestión de situaciones de alta afluencia de clientes.',
+    ],
+    en: [
+      'Customer service and table service.',
+      'Tray handling and drinks service.',
+      'Taking and managing orders at the bar.',
+      'Preparing and organising the work area.',
+      'Teamwork and coordination to deliver fast, high-quality service.',
+      'Handling busy periods with a high volume of customers.',
+    ],
+  },
+  atun: {
+    es: [
+      'Atención al cliente y servicio de hostelería.',
+      'Manejo de bandeja y atención en barra.',
+      'Preparación y servicio de bebidas.',
+      'Organización y mantenimiento del espacio de trabajo.',
+      'Colaboración con el equipo para agilizar el servicio.',
+      'Capacidad de adaptación y trabajo bajo presión en momentos de alta demanda.',
+    ],
+    en: [
+      'Customer service and hospitality service.',
+      'Tray handling and bar service.',
+      'Preparing and serving drinks.',
+      'Organising and maintaining the work area.',
+      'Working with the team to speed up service.',
+      'Adaptability and working under pressure at peak times.',
+    ],
+  },
+  topgroup: {
+    es: [
+      'Desarrollo de interfaces web utilizando HTML, CSS y JavaScript.',
+      'Maquetación y diseño de componentes web adaptables a diferentes dispositivos.',
+      'Formación y desarrollo de proyectos utilizando Nuxt y Tailwind CSS.',
+      'Aplicación de buenas prácticas de desarrollo frontend.',
+      'Familiarización con herramientas y metodologías de desarrollo web.',
+    ],
+    en: [
+      'Building web interfaces with HTML, CSS and JavaScript.',
+      'Layout and design of responsive web components for different devices.',
+      'Training and project development with Nuxt and Tailwind CSS.',
+      'Applying frontend development best practices.',
+      'Getting familiar with web development tools and methodologies.',
+    ],
+  },
+  tentempie: {
+    es: [
+      'Atención y asesoramiento al cliente.',
+      'Gestión de pedidos y atención en el punto de venta.',
+      'Reposición y organización de productos.',
+      'Mantenimiento del orden y limpieza del establecimiento.',
+      'Cobro y gestión de operaciones en caja.',
+      'Desarrollo de habilidades comunicativas y orientación al cliente.',
+    ],
+    en: [
+      'Customer service and advice.',
+      'Managing orders and serving customers at the point of sale.',
+      'Restocking and organising products.',
+      'Keeping the shop tidy and clean.',
+      'Taking payments and handling till operations.',
+      'Developing communication skills and customer focus.',
+    ],
+  },
+}
+
+const TECNOLOGIAS = {
+  babel: {
+    es: 'Luna (framework basado en Eclipse), Git y control de versiones, metodologías ágiles.',
+    en: 'Luna (Eclipse-based framework), Git and version control, agile methodologies.',
+  },
+  topgroup: 'HTML, CSS, JavaScript, Nuxt, Tailwind CSS',
+}
+
 // Trayectoria, de lo más reciente a lo más antiguo.
 // tipo: 'feat' (trabajo), 'release' (título terminado), 'init' (inicio)
 // ambito (opcional): sale entre paréntesis, p. ej.  feat(dev):
@@ -71,10 +191,8 @@ export const trayectoria = [
     hasta: 'actualidad',
     titulo: { es: 'Programador en Babel', en: 'Developer at Babel' },
     lugar: { es: 'Parque Tecnológico de Málaga', en: 'Málaga TechPark' },
-    texto: {
-      es: 'Desarrollo de software dentro de un equipo profesional.',
-      en: 'Software development as part of a professional team.',
-    },
+    puntos: FUNCIONES.babel,
+    tecnologias: TECNOLOGIAS.babel,
     actual: true,
   },
   {
@@ -110,13 +228,13 @@ export const trayectoria = [
     tipo: 'feat',
     ambito: { es: 'hostelería', en: 'hospitality' },
     neutro: true,
-    fecha: '2024-06',
+    fecha: '2023-10',
     hasta: '2025-09',
-    titulo: { es: 'Hostelería y producción', en: 'Hospitality and production' },
-    lugar: 'El Atún, El Joomara, Mondat',
+    titulo: { es: 'Hostelería, comercio y producción', en: 'Hospitality, retail and production' },
+    lugar: 'El Tentempié, El Atún, El Joomara, Mondat',
     texto: {
-      es: 'Trabajo en equipo, trato con clientes y ritmo bajo presión mientras estudiaba el ciclo superior.',
-      en: 'Teamwork, customer service and working at pace under pressure while studying for my higher diploma.',
+      es: 'Trabajo en equipo, trato con clientes y ritmo bajo presión mientras estudiaba.',
+      en: 'Teamwork, customer service and working at pace under pressure while studying.',
     },
   },
   {
@@ -129,10 +247,8 @@ export const trayectoria = [
       en: 'Frontend development internship at Top Group Express',
     },
     lugar: 'Coín, Málaga',
-    texto: {
-      es: 'Primer contacto con un equipo profesional: maquetación con HTML y CSS, aplicaciones con Nuxt, Tailwind y JavaScript, y tests con Vitest.',
-      en: 'My first time in a professional team: layouts with HTML and CSS, apps with Nuxt, Tailwind and JavaScript, and testing with Vitest.',
-    },
+    puntos: FUNCIONES.topgroup,
+    tecnologias: TECNOLOGIAS.topgroup,
   },
   {
     tipo: 'release',
@@ -162,10 +278,8 @@ export const experienciaCV = [
     empresa: 'Babel',
     lugar: { es: 'Parque Tecnológico de Málaga', en: 'Málaga TechPark' },
     fechas: { es: 'jun. 2026 – actualidad', en: 'Jun 2026 – present' },
-    texto: {
-      es: 'Desarrollo de software dentro de un equipo profesional.',
-      en: 'Software development as part of a professional team.',
-    },
+    funciones: FUNCIONES.babel,
+    tecnologias: TECNOLOGIAS.babel,
   },
   {
     puesto: { es: 'Conductor de VTC', en: 'Private hire (VTC) driver' },
@@ -182,37 +296,35 @@ export const experienciaCV = [
     empresa: 'Mondat',
     lugar: 'Monda, Málaga',
     fechas: { es: 'jul. 2025 – sept. 2025', en: 'Jul 2025 – Sep 2025' },
-    texto: {
-      es: 'Trabajo en equipo en la línea de envasado de pan.',
-      en: 'Teamwork on a bread packaging line.',
-    },
+    funciones: FUNCIONES.mondat,
   },
   {
     puesto: { es: 'Camarero', en: 'Waiter' },
     empresa: 'El Joomara',
     lugar: 'Coín, Málaga',
     fechas: { es: 'sept. 2024 – jul. 2025', en: 'Sep 2024 – Jul 2025' },
-    texto: {
-      es: 'Atención en barra, apoyo en cocina y trato con clientes.',
-      en: 'Bar service, kitchen support and customer service.',
-    },
+    funciones: FUNCIONES.joomara,
   },
   {
     puesto: { es: 'Camarero', en: 'Waiter' },
     empresa: 'El Atún',
     lugar: 'Coín, Málaga',
     fechas: { es: 'jun. 2024 – sept. 2024', en: 'Jun 2024 – Sep 2024' },
-    texto: { es: 'Servicio en sala y ayuda en cocina.', en: 'Table service and kitchen support.' },
+    funciones: FUNCIONES.atun,
   },
   {
     puesto: { es: 'Prácticas de desarrollo frontend', en: 'Frontend development intern' },
     empresa: 'Top Group Express',
     lugar: 'Coín, Málaga',
     fechas: { es: 'mar. 2024 – jun. 2024', en: 'Mar 2024 – Jun 2024' },
-    texto: {
-      es: 'Maquetación con HTML y CSS, desarrollo con Nuxt, Tailwind y JavaScript, y tests con Vitest.',
-      en: 'Layouts with HTML and CSS, development with Nuxt, Tailwind and JavaScript, and testing with Vitest.',
-    },
+    funciones: FUNCIONES.topgroup,
+    tecnologias: TECNOLOGIAS.topgroup,
+  },
+  {
+    puesto: { es: 'Dependiente', en: 'Shop assistant' },
+    empresa: 'El Tentempié',
+    fechas: { es: 'oct. 2023 – feb. 2024', en: 'Oct 2023 – Feb 2024' },
+    funciones: FUNCIONES.tentempie,
   },
 ]
 

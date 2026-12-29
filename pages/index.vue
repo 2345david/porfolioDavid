@@ -99,6 +99,12 @@
                 <h3 class="log__title">{{ tr(t.titulo) }}</h3>
                 <p class="log__place">{{ tr(t.lugar) }}</p>
                 <p v-if="t.texto" class="log__text">{{ tr(t.texto) }}</p>
+                <ul v-if="t.puntos" class="log__list" role="list">
+                  <li v-for="(pt, pi) in tr(t.puntos)" :key="pi">{{ pt }}</li>
+                </ul>
+                <p v-if="t.tecnologias" class="log__tech">
+                  <span>{{ ui('cvTecnologias') }}</span> {{ tr(t.tecnologias) }}
+                </p>
               </div>
             </li>
           </ol>
@@ -514,6 +520,38 @@ export default {
 }
 .log__place { color: var(--muted); margin-top: 0.125rem; }
 .log__text { margin-top: 0.625rem; max-width: 34rem; }
+.log__list {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  max-width: 36rem;
+  list-style: none;
+  padding: 0;
+}
+.log__list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.9688rem;
+  line-height: 1.5;
+}
+.log__list li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.log__tech {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  max-width: 36rem;
+}
+.log__tech span { color: var(--ink); font-weight: 500; }
 
 @media (max-width: 640px) {
   .log__item {
